@@ -1,6 +1,6 @@
 # Folio
 
-Folio is a screenshot review tool for web agencies. Capture a public website or upload a screenshot, pin feedback, and send your client a review link. Clients can comment, request revisions, and approve a change with a price and a schedule impact.
+Folio is a screenshot review tool for web agencies. Upload a screenshot, pin feedback, and send your client a review link. Clients can comment, request revisions, and approve a change with a price and a schedule impact.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ The Worker serves both the web interface and the review API. Keep the R2 bucket 
 
 - The agency and client get different links. The agency link can create change requests, replace the client link, and delete the review. The client link allows commenting and decisions. Anyone carrying a link gets its permissions.
 - Review access expires after 30 days. The agency can delete the review sooner. To define a storage retention schedule for your deployment, configure lifecycle rules for the R2 bucket.
-- The **Capture** button sends the public page URL to [Thum.io](https://www.thum.io/), which may cache the URL and image. Local screenshot upload works without this capture service.
+- The browser compresses the screenshot before upload. The review uses the name you enter.
 
 ## Project layout
 

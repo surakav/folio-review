@@ -18,8 +18,8 @@ async function call(op,data={},image,title){
  return result
 }
 function uploadDialog(){
- pop('New review','<label for="weburl">Website URL</label><div class="linkrow"><input type="url" autocomplete="off" id="weburl" placeholder="https://example.com" inputmode="url">'+btn('captureurl','Capture','btn primary')+'</div><p class="sm" id="capturestatus" role="status">Public pages only. Thum.io receives and may cache the URL and desktop image. Keep private links out.</p><div class="divider">or upload a screenshot</div><label class="drop" id="drop"><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><img hidden id="preview" alt=""><b id="chosen">Choose a screenshot or drop it here</b><span class="sm">PNG, JPEG or WebP · up to 16 MB</span></label><label>Review name<input name="title" required maxlength="70" placeholder="e.g. Studio website · Home"></label><p class="sm privacy">A compressed copy is stored online for this review. Links expire after 30 days. Only use images you can share and remove sensitive details first.</p>',cancel+ok('Create review'),async o=>{
- if(!shot)return warn('Capture a website or choose a screenshot first.')
+ pop('New review','<label class="drop" id="drop"><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><img hidden id="preview" alt=""><b id="chosen">Choose a screenshot or drop it here</b><span class="sm">PNG, JPEG or WebP · up to 16 MB</span></label><label>Review name<input name="title" required maxlength="70" placeholder="e.g. Studio website · Home"></label><p class="sm privacy">A compressed copy is stored online for this review. Links expire after 30 days. Only use images you can share and remove sensitive details first.</p>',cancel+ok('Create review'),async o=>{
+ if(!shot)return warn('Choose a screenshot first.')
  if(saving)return
  saving=true
  formEl.querySelectorAll('button,input').forEach(n=>n.disabled=true)
@@ -30,35 +30,8 @@ function uploadDialog(){
  location.assign(home+'#review/'+result.id+'/'+result.secret)
  }catch(e){saving=false;formEl.querySelectorAll('button,input').forEach(n=>n.disabled=false);submitBtn.textContent='Create review';warn(e.message)}
  })
- const formEl=$('form'),drop=$('drop'),file=$('file'),title=formEl.elements.title,preview=$('preview'),choose=$('chosen')
- const urlField=$('weburl'),capture=formEl.querySelector('[data-do=captureurl]'),status=$('capturestatus')
- let controller
- const stop=()=>{controller?.abort();controller=null;capture.disabled=false;capture.textContent='Capture'}
- urlField.oninput=()=>{stop();sequence++;status.textContent='Use a public page only. Thum.io may cache this URL and image.';if(shot){shot=null;preview.hidden=true;choose.textContent='Choose a screenshot or drop it here'}}
- urlField.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();capture.click()}}
- capture.onclick=async()=>{
- $('problem')?.remove()
- let u
- try{
- const raw=urlField.value.trim()
- u=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)
- if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||u.hash||u.search||!/^([a-z0-9-]+[.])+[a-z]{2,}$/i.test(u.hostname)||/[.](local|internal|localhost|test|invalid|lan|home)$/i.test(u.hostname)||u.href.length>1500)throw Error()
- }catch{return warn('Enter a public website address without a login, port, query string or # fragment.')}
- urlField.value=u.href;sequence++;shot=null;preview.hidden=true;capture.disabled=true;capture.textContent='Capturing…';status.textContent='Loading the desktop view. This can take up to 40 seconds.'
- const abort=controller=new AbortController(),timer=setTimeout(()=>abort.abort(),40000)
- try{
- const r=await fetch('https://image.thum.io/get/width/1280/crop/900/noanimate/'+u.href,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'})
- if(!r.ok)throw Error()
- const blob=await r.blob()
- if(controller!==abort)return
- if(!blob.type.startsWith('image/'))throw Error()
- await pick(new File([blob],u.hostname+'.png',{type:blob.type}))
- if(controller===abort)status.textContent=shot?'Check the preview below before creating your review.':'Try uploading a screenshot.'
- }catch{if(controller===abort)status.textContent='Capture unavailable. Check the URL, retry or upload a screenshot.'}
- finally{clearTimeout(timer);if(controller===abort)stop()}
- }
- modal.addEventListener('close',stop,{once:true})
- let shot,sequence=0,auto=''
+ const formEl=$('form'),drop=$('drop'),file=$('file'),preview=$('preview'),choose=$('chosen')
+ let shot,sequence=0
  async function pick(f){
  if(!f||saving)return
  const token=++sequence
@@ -77,14 +50,12 @@ function uploadDialog(){
  if(!blob||blob.size>6000000)throw Error('Try a smaller screenshot or crop the page.')
  if(token!==sequence||!formEl.isConnected||!modal.open)return
  shot=blob;preview.src=URL.createObjectURL(blob);preview.hidden=false;choose.textContent='Replace screenshot · '+canvas.width+' × '+canvas.height
- if(!title.value||title.value===auto)title.value=auto=f.name.replace(/\.[^.]+$/,'').slice(0,70)
- }catch(e){if(token===sequence){choose.textContent='Choose another screenshot';warn(e.message)}}
+ }catch(e){if(token===sequence&&formEl.isConnected&&modal.open){choose.textContent='Choose another screenshot';warn(e.message)}}
  }
- const upload=f=>{if(!f)return;stop();urlField.value='';status.textContent='Using your uploaded screenshot.';pick(f)}
- file.onchange=()=>upload(file.files[0])
+ file.onchange=()=>pick(file.files[0])
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
  drop.ondragleave=()=>drop.classList.remove('over')
- drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');upload(e.dataTransfer.files[0])}
+ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');pick(e.dataTransfer.files[0])}
  modal.addEventListener('close',()=>{if(preview.src)URL.revokeObjectURL(preview.src);if(location.hash==='#new')history.replaceState(null,'','/')},{once:true})
 }
 function sessionStorageSafe(k,v){try{if(v)return sessionStorage.setItem(k,v);const value=sessionStorage.getItem(k);sessionStorage.removeItem(k);return value}catch{}}

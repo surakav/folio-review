@@ -67,8 +67,3 @@ body:not(.live) .profile{grid-row:1;grid-column:2;justify-self:end}
 .live .empty{padding:24px 18px}
 }
 @media(max-width:370px){.live .actions>.btn{font-size:12px}.live header{gap:5px}.foot{gap:6px}.live .foot .btn{font-size:12px;padding:6px}}
-
-
-.divider{display:flex;align-items:center;gap:12px;color:#62697a;font-size:13px;margin:16px 0 10px}.divider:before,.divider:after{content:"";height:1px;background:#dfe3eb;flex:1}
-#drop{padding:14px 8px;margin:0}#weburl{font-size:16px}#preview{max-height:155px}
-#capturestatus{margin:0;line-height:1.45}#capturestatus+.divider{margin-top:12px}
