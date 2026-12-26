@@ -1,0 +1,18 @@
+{
+  "name": "folio-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Screenshot reviews, pinned comments and change-request approvals for web projects.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev --local",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

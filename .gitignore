@@ -1,0 +1,15 @@
+/dist/
+/node_modules/
+/.wrangler/
+/.openai/
+/.vercel/
+/.local-tools/
+/exports/
+.env*
+.dev.vars*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.csv

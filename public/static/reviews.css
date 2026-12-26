@@ -1,0 +1,74 @@
+
+.brand{color:inherit;text-decoration:none}
+.actions{gap:10px}
+.actions .mode{margin-right:3px}
+.crumbs,.crumbs b{min-width:0}
+.crumbs b{overflow:hidden;text-overflow:ellipsis}
+.actions,.brand,.crumbs .badge,.version{flex-shrink:0}
+.live .actions{gap:12px}
+.live #design img{width:100%;height:100%;object-fit:contain;display:block}
+.live #art{max-width:none;min-height:0;align-self:center;justify-self:center}
+.live #space{grid-template:100% / 100%}
+.live #access{font-size:.875rem}
+.live .profile{min-width:32px}
+.avatar{display:grid;place-items:center;background:#e8efff;color:#2853bf;border-radius:50%;width:32px;height:32px}
+.avatar.r1{background:#e5f4ee;color:#177755}
+.avatar svg{height:17px;width:17px}
+.empty{text-align:center;padding:clamp(24px,8vh,80px) 25px;color:var(--ink)}
+.empty>div{display:grid;width:44px;height:44px;place-items:center;border-radius:50%;background:#eef3ff;margin:0 auto 15px;color:var(--blue)}
+.empty p{font-size:.9375rem;color:var(--mid);line-height:1.55;max-width:260px;margin:9px auto 18px}
+.empty>div svg{width:22px;height:22px}
+.drop{position:relative;display:grid;justify-items:center;gap:7px;cursor:pointer;background:#f7f9fe;border:1px dashed #9caccc;border-radius:12px;padding:27px 12px;color:#234fb9;text-align:center}
+.drop input{width:1px;height:1px;opacity:0;position:absolute;padding:0}
+.drop:hover,.drop.over,.drop:focus-within{background:#eef3ff;border-color:#295bef}
+.drop b{font-weight:570;font-size:.9375rem}
+.drop img{max-height:140px;max-width:100%;border-radius:4px;box-shadow:0 1px 5px #19285825;margin-bottom:8px}
+.privacy{font-size:.875rem;margin:14px 0;color:#505d74}
+.linkrow{display:flex;align-items:center;gap:8px;margin:8px 0}
+.linkrow input{margin:0;min-width:0;flex:1}
+.linkrow button{flex-shrink:0}
+.summary p{margin:5px 0}
+.summary .small{color:#264bbb}
+#problem{font-size:14px;line-height:1.5;color:#a42e1e;margin-top:12px}
+.loading main{display:none}
+.closed{width:min(440px,90%);margin:18vh auto;padding:24px;border:1px solid #e6e9f2;border-radius:14px}
+.closed p{margin:12px 0 20px;line-height:1.5}
+.closed a{color:var(--blue)}
+.saving::after{content:"";position:absolute;bottom:0;left:0;height:2px;background:#416df5;width:100%}
+@media(min-width:741px) and (max-width:1200px){
+body:not(.live) .crumbs>span:first-child,body:not(.live) .slash{display:none}
+.actions{gap:7px}
+}
+@media(min-width:741px) and (max-width:1000px){
+body:not(.live) .crumbs .badge,body:not(.live) .crumbs b,body:not(.live) header>.sep{display:none}
+.live .profile svg{display:block}
+}
+@media(min-width:741px) and (max-width:855px){
+body:not(.live) .crumbs{display:none}
+body:not(.live) .actions>.btn svg{display:none}
+}
+@media(max-width:740px){
+body:not(.live) .actions>.upload{grid-row:1;grid-column:2;justify-self:end;margin-right:45px;padding:6px 9px}
+body:not(.live) .mode{grid-row:2;grid-column:1;justify-self:start}
+body:not(.live) .crumbs{display:none}
+body:not(.live) .actions>.btn:not(.upload){justify-self:end}
+body:not(.live) .profile{grid-row:1;grid-column:2;justify-self:end}
+.live header{grid-template-columns:minmax(0,1fr) auto auto}
+.live .brand{grid-row:1;grid-column:1}
+.live #access{grid-row:1;grid-column:2}
+.live .profile{grid-row:1;grid-column:3;justify-self:end}
+.live .profile svg{display:block;width:20px;height:20px}
+.live .crumbs{grid-column:1;min-width:0;overflow:hidden}
+.live .actions>.btn{grid-column:2;grid-row:2}
+.live .actions>.primary{grid-column:3;grid-row:2}
+.guest .actions>.primary,.guest .actions>.btn{grid-column:2/4;justify-self:end}
+.live .actions>.btn svg,.live .crumbs .badge{display:none}
+.live #stage{height:clamp(325px,48dvh,540px)}
+.live .empty{padding:24px 18px}
+}
+@media(max-width:370px){.live .actions>.btn{font-size:12px}.live header{gap:5px}.foot{gap:6px}.live .foot .btn{font-size:12px;padding:6px}}
+
+
+.divider{display:flex;align-items:center;gap:12px;color:#62697a;font-size:13px;margin:16px 0 10px}.divider:before,.divider:after{content:"";height:1px;background:#dfe3eb;flex:1}
+#drop{padding:14px 8px;margin:0}#weburl{font-size:16px}#preview{max-height:155px}
+#capturestatus{margin:0;line-height:1.45}#capturestatus+.divider{margin-top:12px}
